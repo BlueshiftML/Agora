@@ -25,6 +25,9 @@ internal class GenerationSettings(
     )
     val codeExecutionEnabled: StateFlow<Boolean> = publication.hot(store.codeExecutionEnabled, false)
     val googleSearchEnabled: StateFlow<Boolean> = publication.hot(store.googleSearchEnabled, false)
+    val keepScreenOnDuringGeneration = publication.editable(
+        store.keepScreenOnDuringGeneration, false, store::saveKeepScreenOnDuringGeneration,
+    )
     val thinkingEnabled = publication.editable(store.thinkingEnabled, true, store::saveThinkingEnabled)
     val replayReasoningInHistory = publication.editable(
         store.replayReasoningInHistory, false, store::saveReplayReasoningInHistory,

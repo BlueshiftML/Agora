@@ -83,6 +83,11 @@ internal class GenerationExecution(
         completionEffects: GenerationCompletionEffectsExecutor,
         messageObserver: () -> ((String, String) -> Unit)?,
     ): GenerationExecutionResult {
+        val wakeLock = com.newoether.agora.util.GenerationWakeLock(context)
+        val keepScreenOn = kotlinx.coroutines.runBlocking {
+            context.dataStore.data.map { it[com.newoether.agora.data.KEEP_SCREEN_ON_DURING_GENERATION] ?: false }.first()
+        }
+        if (keepScreenOn) wakeLock.acquireScreen()
         try {
             val provider = requireRegisteredProvider(providerInstances, config.providerName)
             prepare(app)
@@ -108,6 +113,7 @@ internal class GenerationExecution(
                     "Error: ${e.localizedMessage?.takeIf { it.isNotBlank() } ?: e.javaClass.simpleName}"
             }
         } finally {
+            wakeLock.release()
             foregroundLease.use {
                 // Fence the asynchronous checkpoint lane before any terminal transaction. Without
                 // this join, an older SENDING snapshot could finish after SUCCESS/STOPPED and revive

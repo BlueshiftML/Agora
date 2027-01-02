@@ -58,6 +58,14 @@ internal class GenerationPreferences(private val store: DataStore<Preferences>) 
         store.edit { it[GOOGLE_SEARCH_ENABLED] = enabled }
     }
 
+    val keepScreenOnDuringGeneration: Flow<Boolean> = store.data.map {
+        it[KEEP_SCREEN_ON_DURING_GENERATION] ?: false
+    }
+
+    suspend fun saveKeepScreenOnDuringGeneration(enabled: Boolean) {
+        store.edit { it[KEEP_SCREEN_ON_DURING_GENERATION] = enabled }
+    }
+
     val thinkingEnabled: Flow<Boolean> = store.data.map { it[THINKING_ENABLED] ?: true }
 
     suspend fun saveThinkingEnabled(enabled: Boolean) {
