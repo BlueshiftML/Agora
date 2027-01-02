@@ -189,6 +189,8 @@
     <string name="gen_thinking_enabled_desc">Enable model thinking/reasoning capability</string>
     <string name="replay_reasoning_in_history">Send Reasoning History</string>
     <string name="replay_reasoning_in_history_desc">Enable only if the API requires reasoning_content. Sends saved reasoning with past replies or an empty string when none was saved.</string>
+    <string name="keep_screen_on_generation">Keep Screen On During Generation</string>
+    <string name="keep_screen_on_generation_desc">Prevents the screen from turning off while a reply is being generated. Uses more battery.</string>
     <string name="attachments_group_title">Attachments</string>
     <string name="attachment_sandbox_link">Sandbox file links</string>
     <string name="attachment_sandbox_link_desc">Attach files as Local Sandbox links when available, otherwise embed their content; off: always embed</string>

@@ -41,6 +41,7 @@ internal fun SettingsGenerationPage(
     val imageQuality by attachments.quality.collectAsState()
     val modes by attachments.modes.collectAsState()
     val sandboxEnabled by tools.sandboxEnabled.state.collectAsState()
+    val keepScreenOnDuringGeneration by generation.keepScreenOnDuringGeneration.state.collectAsState()
     val installing = installingRootfs?.collectAsState()?.value
     val available by produceState(false, sandboxEnabled, installing) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { sandboxReady() }
@@ -57,6 +58,27 @@ internal fun SettingsGenerationPage(
                 GenerationParameterDefaults(generation)
                 val retries by generation.retries.collectAsState()
                 GenerationRetryGroup(retries) { change -> generation.updateRetries(change) }
+
+                SettingsItem(
+                    headlineContent = { Text(stringResource(R.string.keep_screen_on_generation)) },
+                    supportingContent = { Text(stringResource(R.string.keep_screen_on_generation_desc)) },
+                    leadingContent = {
+                        Icon(
+                            painterResource(id = R.drawable.ic_phone_use),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    },
+                    trailingContent = {
+                        Switch(
+                            checked = keepScreenOnDuringGeneration,
+                            onCheckedChange = { generation.keepScreenOnDuringGeneration.set(it) }
+                        )
+                    },
+                    modifier = Modifier.clickable {
+                        generation.keepScreenOnDuringGeneration.set(!keepScreenOnDuringGeneration)
+                    }
+                )
 
                 AttachmentDefaultsGroup(
                     modes, sandboxEnabled, sandboxEnabled && available,
